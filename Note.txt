@@ -1,0 +1,60 @@
+# commaJS and ES Module both are used for Modularity.
+# Any file ends with .js if we run it in the node env. it is called Node Module.
+by default node use commaJS module Standard.
+*****
+# JavaScript modules avoid global variable pollution by keeping variables, functions, and classes private to their own files, unless you explicitly export them.
+
+# When we run a module in node node wrap the module with require() function and give it an onject called "module".
+# Node is all about Module.
+# There are 3 types of module 
+            1. Module we created => Custom
+            2. Module created by another person => 
+            3. Module provided by Node. => Core/Default Modules
+
+#### Contributed Module / Third-Party
+        -> Module provided by global node developers which intended to provide some functionality to other developer in the world.
+
+   ### Package.json =>  used to track file dowloaded by npm from NPM.   
+*******************************
+*******************************
+
+   Path Module : It is core module.
+            it provide methods to work with files and directory paths. 
+
+   Fs Module : built in module used to interact with file and directory.
+             : used to create, update, delete, read and etc.
+                      
+   OS Module: built in module used for providing info about OS or our Computer.
+        ex, os.arch(), os.paltform(), os.freemem() etc.
+   
+   Event Module: built in module used to create 
+   , listen, trigger an Event.
+          - It has EventEmitter called Class.
+          - on, once, and emit.
+
+## http Web-server : it is a computer that handle http requests.
+
+## File-server : the computer that stores the files.
+## Server => file server + http Web server.
+
+@@@ createServer() ++> it accept the request and change to object and give to the server and accept response in form of object from the server and change it to the  the original concent.
+
+*** IncomingMessage is a class that represents an incoming HTTP request from a client (such as a browser).
+req is an instance of IncomingMessage.
+
+** ServerResponse is a class that represents the response your server sends back to the client.
+res is an instance of ServerResponse.
+
+**** - http.Server → The class.
+- http.createServer() → Creates and returns an instance of that class.
+- server → The variable holding that instance.
+Remember: server is an object created from the http.Server class.
+
+###############
+@@@@ Building an API means creating a system that allows different applications to communicate with your server and exchange data.
+
+Remember:
+- API = A way for applications to communicate.
+- Endpoint = A specific URL where an API provides an operation.
+- Building an API = Creating those endpoints and implementing their logic.
+An API is not a separate application you must download. It is functionality you build in your backend and expose through endpoints.

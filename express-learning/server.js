@@ -1,7 +1,8 @@
 import express from "express";
 import studentRoute from "./Router/studentRoute.js";
-import productRoute from "./Router/productRoutes.js";
+import productRoute from "./building-REST-Api/product-management-api.js";
 import userRoute from "./Router/userRoute.js";
+import apiRoute from "./building-REST-Api/student-manage-api.js";
 import "dotenv/config";
 const PORT = process.env.PORT || 5000;
 
@@ -17,7 +18,7 @@ app.get("/error", (req, res, next) => {
   next(new Error("something went wrong!"));
 });
 app.use("/user", userRoute);
-app.use("/student", studentRoute);
+app.use("/student", apiRoute);
 app.use("/product", productRoute);
 
 app.use((err, req, res, next) => {

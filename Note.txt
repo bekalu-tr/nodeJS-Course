@@ -95,3 +95,8 @@ Express Router allows us to create separate route handlers and connect them to o
               As telling Express:
 
               "Whenever someone visits a URL starting with /students, send that request to studentRoutes."                        
+
+Excellent! 🎉 You've now learned three important Express concepts:
+1. Middleware – processes requests before routes.
+2. Router – organizes routes into separate files.
+3. Controllers – separates request-handling logic from routes.

@@ -58,3 +58,40 @@ Remember:
 - Endpoint = A specific URL where an API provides an operation.
 - Building an API = Creating those endpoints and implementing their logic.
 An API is not a separate application you must download. It is functionality you build in your backend and expose through endpoints.
+
+####
+Middleware is a function that runs between receiving an HTTP request and sending the response.
+
+In Express.js, middleware can:
+- Execute code.
+- Read or modify the request and response.
+- Check authentication.
+- Log requests.
+- Pass control to the next middleware using next().
+
+Simple idea: Middleware is like a security checkpoint. Every request passes through it before reaching the route handler.
+
+## Important: Middleware executes in the order you register it.
+    @@@@@@@@@@@ Built in middlewares
+                        * A. express.json()
+                                This middleware parses incoming JSON request bodies.
+                        * B. express.urlencoded()
+                               This middleware parses data submitted using URL-encoded data format.
+                        * C. express.static()
+                               This middleware serve static file such as html,css,images and etc.
+ Rule: Register middleware before the routes that should use it.
+
+
+ Error-handling middleware helps us handle errors in Express and send meaningful responses instead of allowing unexpected errors to crash our application.
+                         (err, req, res, next) => {
+                         // Handle error
+                         }                              
+ $$$ What is Express Router?
+Express Router allows us to create separate route handlers and connect them to our main application.
+
+
+                     app.use("/students", studentRoutes);
+
+              As telling Express:
+
+              "Whenever someone visits a URL starting with /students, send that request to studentRoutes."                        

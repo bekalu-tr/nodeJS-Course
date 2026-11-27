@@ -1,0 +1,53 @@
+import express from "express";
+import studentRoute from "./Router/studentRoute.js";
+import productRoute from "./Router/productRoutes.js";
+import userRoute from "./Router/userRoute.js";
+import "dotenv/config";
+const PORT = process.env.PORT || 5000;
+
+const app = express();
+
+const logger = (req, res, next) => {
+  console.log(req.method, req.url);
+  next();
+};
+app.use(logger);
+
+app.get("/error", (req, res, next) => {
+  next(new Error("something went wrong!"));
+});
+app.use("/user", userRoute);
+app.use("/student", studentRoute);
+app.use("/product", productRoute);
+
+app.use((err, req, res, next) => {
+  console.log(err.message);
+  res.status(500).send("Internal server error");
+});
+
+app.listen(PORT, () => {
+  console.log(`server is running on port ${PORT}`);
+});
+
+// app.get("/students", (req, res) => {
+//   console.log(req.query);
+
+//   res.json(req.query);
+// });
+
+// app.get("/", (req, res) => {
+//   res.setHeader("Content-Type", "text/html");
+//   res.statusCode = 200;
+//   res.send("<h1>The Home page.</h1>");
+// });
+
+// app.get("/about", (req, res) => {
+//   res.send("<h1>the about page.</h1>");
+// });
+// app.get("/student", (req, res) => {
+//   res.json({
+//     name: "Amu",
+//     id: "1212",
+//     age: 12,
+//   });
+// });

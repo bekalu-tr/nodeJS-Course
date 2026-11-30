@@ -100,3 +100,11 @@ Excellent! 🎉 You've now learned three important Express concepts:
 1. Middleware – processes requests before routes.
 2. Router – organizes routes into separate files.
 3. Controllers – separates request-handling logic from routes.
+
+Difference between the three
+SQL	Result
+MAX(age)	One maximum value
+MAX(age) OVER()	Maximum repeated for every row
+MAX(age) OVER(PARTITION BY department_id)	Maximum repeated for every row within its department
+
+Remember: PARTITION BY does not mean permanently dividing your database tables. It only creates temporary groups for that window calculation.

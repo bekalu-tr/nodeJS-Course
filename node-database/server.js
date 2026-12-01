@@ -34,7 +34,12 @@ app.get("/students", async (req, res) => {
 
 app.get("/students/:id", async (req, res) => {
   try {
-    const id = req.params.id;
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({
+        message: "invalid ID.",
+      });
+    }
     console.log(id);
 
     const result = await pool.query("select * from students where id=$1", [id]);
@@ -52,12 +57,27 @@ app.get("/students/:id", async (req, res) => {
 app.post("/students", async (req, res) => {
   try {
     const { id, name, email } = req.body;
+    if (!name || !email) {
+      return res.status(400).json({
+        message: "Name and email are required",
+      });
+    }
+    if (!email.includes("@")) {
+      return res.status(400).json({
+        message: "invalid email",
+      });
+    }
     const result = await pool.query(
       "insert into students(id,name,email) values($1,$2,$3) returning*",
       [id, name, email],
     );
     res.status(201).json(result.rows[0]);
   } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        message: "Email already exists",
+      });
+    }
     res.status(500).json({
       message: error.message,
     });

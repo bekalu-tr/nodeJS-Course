@@ -1,0 +1,29 @@
+import pool from "../config/db.js";
+
+export const findAll = async () => {
+  const result = await pool.query("select * from students");
+
+  return result.rows;
+};
+
+export const createStudent = async (id, name, email) => {
+  const newStudent = await pool.query(
+    "insert into students(id,name,email) values($1,$2,$3) returning *",
+    [id, name, email],
+  );
+
+  return newStudent.rows[0];
+};
+
+export const getStudentById = async (id) => {
+  const result = await pool.query("select * from students where id=$1", [id]);
+  return result.rows;
+};
+
+export const updateStudent = async (oldId, newId, name, email) => {
+  const result = pool.query(
+    "update students set id=$1, name=$2,email=$3 where id=$4 returning *",
+    [newId, name, email, oldId],
+  );
+  return (await result).rows[0];
+};

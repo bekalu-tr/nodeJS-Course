@@ -27,3 +27,11 @@ export const updateStudent = async (oldId, newId, name, email) => {
   );
   return (await result).rows[0];
 };
+export const patchStudent = async (studentId, email) => {
+  const result = await pool.query(
+    "update students set email = $1 where id=$2 returning *",
+    [email, studentId],
+  );
+
+  return result.rows[0];
+};

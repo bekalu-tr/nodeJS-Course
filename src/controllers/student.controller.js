@@ -3,6 +3,7 @@ import {
   createStudent,
   getStudentById,
   updateStudent,
+  patchStudent,
 } from "../models/student.model.js";
 
 export const getAllStudent = async (req, res) => {
@@ -45,6 +46,17 @@ export const updateStudents = async (req, res) => {
     if (result.length === 0) {
       return res.status(404).json({ message: "Student not found." });
     }
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const patchStudentById = async (req, res) => {
+  try {
+    const { email } = req.body;
+    const id = req.params.id;
+    const result = await patchStudent(id, email);
     res.status(200).json(result);
   } catch (error) {
     res.status(500).json({ message: error.message });

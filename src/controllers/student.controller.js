@@ -4,12 +4,41 @@ import {
   getStudentById,
   updateStudent,
   patchStudent,
+  countStudents,
 } from "../models/student.model.js";
 
-export const getAllStudent = async (req, res) => {
+export const getAllStudent = async (req, res, next) => {
   try {
-    const students = await findAll();
-    res.status(200).json(students);
+    const { page = "1", limit = "2" } = req.query;
+    const pageNumber = Number(page);
+    const limitNumber = Number(limit);
+
+    if (
+      !Number.isInteger(pageNumber) ||
+      !Number.isInteger(limitNumber) ||
+      limitNumber < 1 ||
+      pageNumber < 1
+    ) {
+      return res.status(400).json({
+        message: "Page and limit must be positive integers.",
+      });
+    }
+
+    const offsetNum = (pageNumber - 1) * limitNumber;
+    const students = await findAll(limitNumber, offsetNum);
+
+    const totalStudent = await countStudents();
+    const totalPage = Math.ceil(totalStudent / limitNumber);
+
+    res.status(200).json({
+      data: students,
+      pagination: {
+        currentPage: pageNumber,
+        limit: limitNumber,
+        totalPages: totalPage,
+        totalStudents: totalStudent,
+      },
+    });
   } catch (error) {
     next(error);
   }
@@ -63,9 +92,6 @@ export const updateStudents = async (req, res, next) => {
     }
     res.status(200).json(result);
   } catch (error) {
-    if (error.code === 23505) {
-      return res.status(409).json({ message: "email already exist." });
-    }
     next(error);
   }
 };

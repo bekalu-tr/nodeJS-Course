@@ -1,7 +1,10 @@
 import pool from "../config/db.js";
 
-export const findAll = async () => {
-  const result = await pool.query("select * from students");
+export const findAll = async (limit, offset) => {
+  const result = await pool.query("select * from students limit $1 offset $2", [
+    limit,
+    offset,
+  ]);
 
   return result.rows;
 };
@@ -41,4 +44,10 @@ export const findStudentByEmail = async (email) => {
     email,
   ]);
   return result.rows[0];
+};
+
+export const countStudents = async () => {
+  const result = await pool.query("SELECT COUNT(*) FROM students");
+
+  return Number(result.rows[0].count);
 };

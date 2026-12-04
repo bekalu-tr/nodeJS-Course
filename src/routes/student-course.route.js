@@ -3,11 +3,12 @@ import {
   insertStudCourse,
   getStudentsCourse,
   deleteStudent,
-
+  enrollCourses,
   // updateStudents,
 } from "../controllers/student-course-controller.js";
 const router = e.Router();
-router.get("/students");
+
+router.post("/:studentId/enroll-many", enrollCourses);
 router.post("/:id/:courseId", insertStudCourse);
 router.get("/:studentId", getStudentsCourse);
 router.delete("/:studentId", deleteStudent);

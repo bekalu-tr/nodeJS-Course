@@ -35,3 +35,10 @@ export const patchStudent = async (studentId, email) => {
 
   return result.rows[0];
 };
+
+export const findStudentByEmail = async (email) => {
+  const result = await pool.query("select * from students where email=$1", [
+    email,
+  ]);
+  return result.rows[0];
+};

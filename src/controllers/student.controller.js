@@ -4,15 +4,22 @@ import {
   getStudentById,
   updateStudent,
   patchStudent,
-  countStudents,
+  countStudentsBySearch,
 } from "../models/student.model.js";
 
 export const getAllStudent = async (req, res, next) => {
   try {
-    const { page = "1", limit = "2" } = req.query;
+    const {
+      page = "1",
+      limit = "2",
+      search = "",
+      sort = "name",
+      order = "ASC",
+    } = req.query;
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
-
+    const allowedSort = ["name", "email"];
+    const allowedOrder = ["ASC", "DESC"];
     if (
       !Number.isInteger(pageNumber) ||
       !Number.isInteger(limitNumber) ||
@@ -23,11 +30,18 @@ export const getAllStudent = async (req, res, next) => {
         message: "Page and limit must be positive integers.",
       });
     }
-
+    if (
+      !allowedSort.includes(sort) ||
+      !allowedOrder.includes(order.toUpperCase())
+    ) {
+      return res.status(400).json({
+        message: "Invalid sorting parameters.",
+      });
+    }
     const offsetNum = (pageNumber - 1) * limitNumber;
-    const students = await findAll(limitNumber, offsetNum);
+    const students = await findAll(limitNumber, offsetNum, search, sort, order);
 
-    const totalStudent = await countStudents();
+    const totalStudent = await countStudentsBySearch(search);
     const totalPage = Math.ceil(totalStudent / limitNumber);
 
     res.status(200).json({
@@ -54,11 +68,12 @@ export const createNewStudent = async (req, res, next) => {
   }
 };
 
+// here we use the auths
 export const getById = async (req, res, next) => {
   try {
-    const id = Number(req.params.id);
-    const student = await getStudentById(id);
-    if (student.length === 0) {
+    // const id = Number(req.params.id);
+    const student = await getStudentById(req.user.id);
+    if (!student) {
       return res.status(404).json({ message: "Student not found." });
     }
     res.status(200).json(student);

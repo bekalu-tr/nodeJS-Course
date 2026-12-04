@@ -6,10 +6,10 @@ import {
   updateStudents,
   patchStudentById,
 } from "../controllers/student.controller.js";
-
+import verifyToken from "../middleware/auth.middleware.js";
 const router = e.Router();
 
-router.get("/", getAllStudent);
+router.get("/", verifyToken,getAllStudent);
 router.post("/", createNewStudent);
 router.get("/:id", getById);
 router.put("/:id", updateStudents);

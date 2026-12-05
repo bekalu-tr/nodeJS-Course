@@ -63,3 +63,11 @@ export const countStudentsBySearch = async (search) => {
 
   return Number(result.rows[0].count);
 };
+
+export const deleteStudent = async (id) => {
+  const result = await pool.query(
+    "delete from students where id =$1 returning *",
+    [id],
+  );
+  return result.rows[0];
+};

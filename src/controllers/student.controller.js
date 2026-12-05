@@ -5,6 +5,7 @@ import {
   updateStudent,
   patchStudent,
   countStudentsBySearch,
+  deleteStudent,
 } from "../models/student.model.js";
 
 export const getAllStudent = async (req, res, next) => {
@@ -117,6 +118,19 @@ export const patchStudentById = async (req, res, next) => {
     const id = req.params.id;
     const result = await patchStudent(id, email);
     res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteStudentById = async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    const result = await deleteStudent(id);
+    res.status(200).json({
+      message: "Student deleted successful.",
+      ...result,
+    });
   } catch (error) {
     next(error);
   }

@@ -72,8 +72,8 @@ export const createNewStudent = async (req, res, next) => {
 // here we use the auths
 export const getById = async (req, res, next) => {
   try {
-    // const id = Number(req.params.id);
-    const student = await getStudentById(req.user.id);
+    const id = Number(req.params.id);
+    const student = await getStudentById(id);
     if (!student) {
       return res.status(404).json({ message: "Student not found." });
     }

@@ -1,12 +1,12 @@
 const handleError = (err, req, res, next) => {
   if (err.code === 23505) {
-    req.status(409).json({ message: "value alredy exist." });
+    res.status(409).json({ message: "value alredy exist." });
   }
   if (err.code === 23503) {
-    req.status(400).json({ message: "invalid references." });
+    res.status(400).json({ message: "invalid references." });
   }
   if (err.code === 23502) {
-    req.status(400).json({ message: "required value missing." });
+    res.status(400).json({ message: "required value missing." });
   }
 
   console.log(err);

@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 5000;
 const app = express();
 
 app.use(express.json());
-app.use("/students", studentRoutes);
+app.use("/api/students", studentRoutes);
 app.use("/students/courses", studentCourseRoutes);
 app.use("/api/auth", authRoutes);
 app.use(handleError);
